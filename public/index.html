@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>אתגר הידע והחשיבה</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <div class="game-container">
+
+        <div id="nameContainer">
+
+            <h1>אתגר הידע והחשיבה</h1>
+
+            <h2>מוכנה לאתגר?</h2>
+
+            <p>
+                20 שאלות שיבחנו את הידע שלך,
+                את החשיבה ואת היכולת למצוא פתרונות יצירתיים.
+            </p>
+
+            <div class="categories">
+
+                <div class="category-card">
+                    <span class="category-icon">🏛️</span>
+                    <h3>היסטוריה</h3>
+                    <p>אירועים ודמויות מהעבר</p>
+                </div>
+
+                <div class="category-card">
+                    <span class="category-icon">🧩</span>
+                    <h3>חידות</h3>
+                    <p>לחשוב מחוץ לקופסה</p>
+                </div>
+
+                <div class="category-card">
+                    <span class="category-icon">🧠</span>
+                    <h3>היגיון</h3>
+                    <p>אתגרי חשיבה ופתרון</p>
+                </div>
+
+                <div class="category-card">
+                    <span class="category-icon">🏆</span>
+                    <h3>תחרות</h3>
+                    <p>צוברים נקודות ומטפסים בדירוג</p>
+                </div>
+
+            </div>
+
+            <div class="game-details">
+                <p>20 שאלות | 60 שניות לכל שאלה | ניקוד מצטבר</p>
+            </div>
+
+            <h2>הכניסי את שמך והצטרפי למשחק</h2>
+
+            <input
+                type="text"
+                id="playerName"
+                placeholder="הכניסי את שמך"
+                maxlength="20"
+            >
+
+            <button id="startGame">
+                כניסה למשחק
+            </button>
+
+        </div>
+
+
+        <div id="gameArea" style="display: none;">
+
+            <h1>אתגר הידע והחשיבה</h1>
+
+            <p id="playerId"></p>
+
+            <div class="timer-container">
+                <p id="timer">זמן שנותר: 60 שניות</p>
+            </div>
+
+            <div class="question-container">
+
+                <h2 id="question">ממתינות לשאלה...</h2>
+
+                <div id="answers"></div>
+
+                <button id="sendAnswer" disabled>
+                    שליחת תשובה
+                </button>
+
+            </div>
+
+            <p id="message"></p>
+
+            <div id="resultsContainer" style="display: none;"></div>
+
+        </div>
+
+    </div>
+
+    <script src="/socket.io/socket.io.js"></script>
+
+    <script src="client.js"></script>
+
+</body>
+
+</html>

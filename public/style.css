@@ -1,0 +1,275 @@
+
+@import url('https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;600;700;800;900&display=swap');
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: 'Heebo', sans-serif;
+    min-height: 100vh;
+    background:
+        radial-gradient(circle at 15% 20%, #34206c 0, transparent 35%),
+        radial-gradient(circle at 85% 80%, #123d65 0, transparent 35%),
+        #101326;
+    color: white;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 25px;
+}
+
+.game-container {
+    width: 100%;
+    max-width: 650px;
+    padding: 40px;
+    background: rgba(255, 255, 255, 0.07);
+    border: 1px solid rgba(255, 255, 255, 0.13);
+    border-radius: 28px;
+    box-shadow: 0 20px 70px rgba(0, 0, 0, 0.4);
+    backdrop-filter: blur(15px);
+    text-align: center;
+    animation: appear 0.7s ease;
+}
+
+h1 {
+    font-size: 38px;
+    font-weight: 900;
+    margin-bottom: 30px;
+    background: linear-gradient(90deg, #c5a6ff, #62d9ff);
+    background-clip: text;
+    -webkit-background-clip: text;
+    color: transparent;
+}
+
+h2 {
+    font-size: 25px;
+    margin-bottom: 15px;
+}
+
+p {
+    color: #c4c7dc;
+    margin-bottom: 18px;
+}
+
+/* שדה שם */
+input {
+    width: 100%;
+    padding: 15px;
+    margin: 20px 0;
+    border: 1px solid rgba(255,255,255,0.2);
+    border-radius: 13px;
+    background: rgba(255,255,255,0.08);
+    color: white;
+    font-family: inherit;
+    font-size: 17px;
+    text-align: center;
+    outline: none;
+    transition: 0.3s;
+}
+
+input:focus {
+    border-color: #a78bfa;
+    box-shadow: 0 0 15px rgba(167,139,250,0.3);
+}
+
+input::placeholder {
+    color: #999bb5;
+}
+
+/* כפתורים */
+button {
+    font-family: inherit;
+    cursor: pointer;
+    border: none;
+    transition: 0.25s ease;
+}
+
+#startGame,
+#sendAnswer {
+    padding: 13px 30px;
+    border-radius: 12px;
+    background: linear-gradient(100deg, #8b5cf6, #477bff);
+    color: white;
+    font-size: 17px;
+    font-weight: 700;
+    box-shadow: 0 5px 20px rgba(110, 90, 255, 0.3);
+}
+
+#startGame:hover,
+#sendAnswer:not(:disabled):hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 25px rgba(110, 90, 255, 0.5);
+}
+
+button:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+}
+
+/* אזור פרטי המשתתפת */
+#playerId {
+    color: #c5a6ff;
+    font-size: 18px;
+    font-weight: 700;
+}
+
+/* טיימר */
+.timer-container {
+    margin: 25px auto;
+    padding: 12px;
+    max-width: 240px;
+    background: rgba(255,255,255,0.08);
+    border: 1px solid rgba(255,255,255,0.1);
+    border-radius: 15px;
+}
+
+#timer {
+    color: #70e1ff;
+    font-size: 19px;
+    font-weight: 800;
+    margin: 0;
+}
+
+/* אזור השאלה */
+.question-container {
+    margin-top: 25px;
+    padding: 25px;
+    background: rgba(255,255,255,0.05);
+    border-radius: 20px;
+    border: 1px solid rgba(255,255,255,0.08);
+}
+
+#question {
+    font-size: 24px;
+    margin-bottom: 25px;
+    color: white;
+}
+
+/* תשובות */
+#answers {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 14px;
+    margin-bottom: 25px;
+}
+
+#answers button {
+    min-height: 65px;
+    padding: 12px;
+    border-radius: 13px;
+    background: rgba(255,255,255,0.08);
+    border: 1px solid rgba(255,255,255,0.13);
+    color: white;
+    font-size: 17px;
+    font-weight: 600;
+}
+
+#answers button:hover {
+    background: rgba(139,92,246,0.25);
+    border-color: #a78bfa;
+    transform: translateY(-3px);
+}
+
+/* תשובה שנבחרה */
+#answers button.selected {
+    background: linear-gradient(100deg, #7545d9, #426fe0);
+    border: 2px solid #c5a6ff;
+    box-shadow: 0 0 20px rgba(139,92,246,0.35);
+}
+
+/* הודעות */
+#message {
+    margin-top: 25px;
+    font-size: 18px;
+    font-weight: 700;
+    color: #79e6ff;
+    min-height: 30px;
+}
+
+/* אנימציה */
+@keyframes appear {
+    from {
+        opacity: 0;
+        transform: translateY(25px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* התאמה למסכים קטנים */
+@media (max-width: 500px) {
+    .game-container {
+        padding: 25px 18px;
+    }
+
+    h1 {
+        font-size: 30px;
+    }
+
+    #answers {
+        grid-template-columns: 1fr;
+    }
+
+    #question {
+        font-size: 21px;
+    }
+}
+
+/* תשובה נכונה */
+#answers button.correct {
+    background: #167d58;
+    border: 2px solid #55e6a5;
+    color: white;
+}
+
+/* אזור התוצאות */
+#resultsContainer {
+    margin-top: 30px;
+    animation: appear 0.7s ease;
+}
+
+#resultsContainer h2 {
+    color: #c5a6ff;
+    font-size: 30px;
+}
+
+.results-list {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin-top: 25px;
+}
+
+.result-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 17px;
+    background: rgba(255,255,255,0.08);
+    border: 1px solid rgba(255,255,255,0.12);
+    border-radius: 13px;
+}
+
+.result-place {
+    font-size: 22px;
+    font-weight: 900;
+    color: #c5a6ff;
+}
+
+.result-name {
+    flex: 1;
+    text-align: right;
+    font-weight: 700;
+}
+
+.result-score {
+    color: #70e1ff;
+    font-weight: 700;
+    font-size: 14px;
+}
